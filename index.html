@@ -105,6 +105,10 @@
                  border-radius: 0.8rem; min-height: 420px; display: grid; place-items: center;
                  color: #7d6456; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
   .about p { color: #4f413a; font-size: 1.05rem; }
+  .hero-img { width: 100%; border-radius: 0.8rem; object-fit: cover; min-height: 420px;
+              box-shadow: 0 30px 60px -34px rgba(30,20,14,.45); transform: rotate(1.2deg); }
+  .gallery-img { width: 100%; height: 220px; object-fit: cover; border-radius: 0.8rem; }
+  .about-img { width: 100%; border-radius: 0.8rem; object-fit: cover; min-height: 420px; }
 
   .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
   @media (max-width: 720px) { .quotes { grid-template-columns: 1fr; } }
@@ -176,7 +180,7 @@
         223 photos on Yelp · Color · Balayage · Cuts for all
       </p>
     </div>
-    <div class="photo-box reveal d4">Photo placeholder</div>
+    <img src="assets/work-1.jpg" alt="Jenny's Hair Design studio, Leesburg VA" class="hero-img reveal d4" />
   </div>
 </section>
 
@@ -230,18 +234,17 @@
 <!-- GALLERY -->
 <section class="band" style="padding-top:0;">
   <div class="gallery">
-    <div class="photo-box">Your work here</div>
-    <div class="photo-box">Your work here</div>
-    <div class="photo-box">Your work here</div>
-    <div class="photo-box">Your work here</div>
+    <img src="assets/work-2.jpg" alt="Soft waves by Jenny's Hair Design" class="gallery-img" />
+    <img src="assets/work-3.jpg" alt="Color and cut by Jenny Trinh" class="gallery-img" />
+    <img src="assets/work-4.jpg" alt="Client results at Jenny's Hair Design" class="gallery-img" />
+    <img src="assets/work-1.jpg" alt="Jenny's Hair Design at Sola Salons Leesburg" class="gallery-img" />
   </div>
-  <p style="text-align:center;color:#8a7060;font-size:.85rem;margin-top:1rem;">Photos to be added after signing.</p>
 </section>
 
 <!-- ABOUT -->
 <section class="about">
   <div class="band">
-    <div class="about-photo">Studio photo</div>
+    <img src="assets/work-3.jpg" alt="Color and cut results by Jenny Trinh" class="about-img" />
     <div>
       <span class="eyebrow">About Jenny</span>
       <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:.4rem 0 1rem;color:var(--ink);">One stylist. Your undivided attention.</h2>
