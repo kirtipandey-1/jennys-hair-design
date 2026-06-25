@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SAMPLE WEBSITE CONCEPT · Jenny's Hair Design, Leesburg VA.
+     Real, verified facts only: name, address, phone, hours, services
+     (color/highlights/cuts per Sola listing & Nextdoor), pricing
+     (women's cuts from $45, root touch-ups from $75 per search results).
+     Review section is a placeholder — no fabricated quotes.
+════════════════════════════════════════════════════════════════════════ -->
+
+<title>Jenny's Hair Design — Hair Stylist in Leesburg, VA · Website Concept</title>
+<meta name="description" content="Sample website concept for Jenny's Hair Design, a boutique hair studio in Leesburg, VA specializing in color, balayage, highlights, and precision cuts." />
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --accent: #a0634a;
+    --accent-deep: #7d4c38;
+    --ink: #26211e;
+    --bone: #f7f2ec;
+    --bone-2: #ede5d8;
+    --card: #fffcf9;
+
+    --pico-font-family: "Jost", ui-sans-serif, system-ui, sans-serif;
+    --pico-border-radius: 0.5rem;
+    --pico-primary: var(--accent);
+    --pico-primary-hover: var(--accent-deep);
+    --pico-primary-background: var(--accent);
+    --pico-primary-hover-background: var(--accent-deep);
+    --pico-color: var(--ink);
+    --pico-background-color: var(--bone);
+  }
+
+  body { background: var(--bone); font-weight: 400; }
+  h1, h2, h3, .display { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; letter-spacing: 0.005em; color: var(--ink); }
+  .eyebrow { font-family: "Jost", sans-serif; font-size: 0.72rem; letter-spacing: 0.28em;
+             text-transform: uppercase; color: var(--accent-deep); font-weight: 500; }
+
+  .concept-bar { background: var(--ink); color: var(--bone); text-align: center; font-family: "Jost", sans-serif;
+                 font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.45rem 1rem; }
+
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(247,242,236,0.9);
+            backdrop-filter: blur(8px); border-bottom: 1px solid var(--bone-2); }
+  .inner { max-width: 1120px; margin: 0 auto; padding: 0.9rem 1.4rem; display: flex; align-items: center; gap: 1.2rem; }
+  .brandmark { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 600;
+               color: var(--ink); text-decoration: none; margin-right: auto; letter-spacing: 0.02em; }
+  .topnav { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
+  .topnav a { color: var(--ink); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.06em; }
+  .topnav a:hover { color: var(--accent); }
+  .book-btn { background: var(--accent); color: var(--bone) !important; padding: 0.55rem 1.2rem;
+              letter-spacing: 0.06em; font-size: 0.82rem; text-transform: uppercase;
+              border-radius: 2rem; white-space: nowrap; transition: transform .15s ease, background .15s ease; }
+  .book-btn:hover { transform: translateY(-1px); background: var(--accent-deep) !important; }
+  @media (max-width: 680px) { .topnav .nav-link { display: none; } }
+
+  .hero .wrap { max-width: 1120px; margin: 0 auto; padding: 4.5rem 1.4rem 3.5rem;
+                display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 3rem; } }
+  .hero h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); line-height: 1.0; margin: 1rem 0 1.2rem; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p.sub { font-size: 1.1rem; color: #5e4e46; max-width: 40ch; margin-bottom: 2rem; }
+  .cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: center; }
+  .btn-ghost { border: 1px solid var(--ink); color: var(--ink); background: transparent;
+               padding: 0.7rem 1.4rem; border-radius: 2rem; text-decoration: none; font-size: 0.85rem;
+               letter-spacing: 0.06em; text-transform: uppercase; }
+  .btn-ghost:hover { background: var(--ink); color: var(--bone); }
+
+  .photo-box { background: linear-gradient(135deg, var(--bone-2), #d8c8b5);
+               border-radius: 0.8rem; display: grid; place-items: center; min-height: 420px;
+               color: #9c8272; font-family: "Jost",sans-serif; font-size: .78rem; letter-spacing: .1em;
+               text-transform: uppercase; box-shadow: 0 30px 60px -34px rgba(60,40,25,.45);
+               transform: rotate(1.2deg); }
+
+  section.band { max-width: 1120px; margin: 0 auto; padding: 4.5rem 1.4rem; }
+  .section-head { text-align: center; max-width: 60ch; margin: 0 auto 3rem; }
+  .section-head h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin: .5rem 0 0; }
+
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 4rem; max-width: 820px; margin: 0 auto; }
+  @media (max-width: 720px) { .menu { grid-template-columns: 1fr; } }
+  .svc { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+         padding: 1rem 0; border-bottom: 1px solid var(--bone-2); }
+  .svc .name { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; color: var(--ink); }
+  .svc .desc { display: block; font-family: "Jost", sans-serif; font-size: .82rem; color: #8a7060; margin-top: .15rem; }
+  .svc .price { font-family: "Cormorant Garamond", serif; font-size: 1.4rem; color: var(--accent); white-space: nowrap; }
+  .ph { display: inline-block; border: 1px dashed #c0a898; border-radius: 6px; padding: .2rem .6rem;
+        font-family: "Jost", sans-serif; font-size: .78rem; color: #b09080; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  @media (max-width: 720px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  .gallery .photo-box { min-height: 220px; transform: none; box-shadow: none;
+                        font-size: .7rem; letter-spacing: .08em; }
+
+  .about { background: var(--bone-2); }
+  .about .band { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+  @media (max-width: 860px) { .about .band { grid-template-columns: 1fr; } }
+  .about-photo { background: linear-gradient(135deg, #c8b5a2, #a89080);
+                 border-radius: 0.8rem; min-height: 420px; display: grid; place-items: center;
+                 color: #7d6456; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+  .about p { color: #4f413a; font-size: 1.05rem; }
+
+  .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+  @media (max-width: 720px) { .quotes { grid-template-columns: 1fr; } }
+  .quote { background: var(--card); border-radius: 0.8rem; padding: 2rem; text-align: center;
+           border: 1px dashed var(--bone-2); }
+  .quote .stars { color: var(--accent); letter-spacing: 3px; margin-bottom: .8rem; }
+  .quote p { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.35rem;
+             color: #3a2e28; line-height: 1.4; margin: 0 0 1rem; }
+  .quote .who { font-family: "Jost", sans-serif; font-size: .8rem; letter-spacing: .1em;
+                text-transform: uppercase; color: #9a8070; }
+
+  .contact { background: var(--ink); color: var(--bone); }
+  .contact .band { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  @media (max-width: 860px) { .contact .band { grid-template-columns: 1fr; } }
+  .contact h2 { color: var(--bone); }
+  .contact a { color: #e5c8b8; }
+  .contact .big { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; }
+  .hours { list-style: none; padding: 0; margin: 1rem 0 0; max-width: 320px; }
+  .hours li { display: flex; justify-content: space-between; padding: .5rem 0;
+              border-bottom: 1px dashed #4a3e38; color: #c5b5a8; }
+
+  .pitch { background: var(--accent); color: var(--bone); text-align: center; padding: 4rem 1.4rem; }
+  .pitch h2 { color: var(--bone); font-size: clamp(2rem, 4vw, 3rem); }
+  .pitch p { opacity: .9; max-width: 44ch; margin: 1rem auto 2rem; }
+  .pitch .btn-ghost { border-color: var(--bone); color: var(--bone); }
+  .pitch .btn-ghost:hover { background: var(--bone); color: var(--accent); }
+
+  footer.site { background: #1c1512; color: #b0a098; text-align: center; padding: 2.8rem 1.4rem; }
+  footer.site a { color: var(--bone); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(16px); animation: rise .8s ease forwards; }
+    .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}
+    @keyframes rise { to { opacity:1; transform:none; } }
+  }
+</style>
+</head>
+<body>
+
+<div class="concept-bar">Sample website concept · for demonstration only</div>
+
+<header class="topbar">
+  <div class="inner">
+    <a href="#" class="brandmark">Jenny's Hair Design</a>
+    <nav class="topnav">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#visit" class="nav-link">Visit</a>
+      <a href="https://book.solasalonstudios.com/jennys-hair-design/pro" target="_blank" rel="noopener" class="book-btn">Book Online</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow reveal d1">Hair Stylist · Leesburg, Virginia</span>
+      <h1 class="reveal d2">Color that <em>moves</em> with you.</h1>
+      <p class="sub reveal d3">Jenny Trinh brings precision color, balayage, and cuts to Studio 5 at Sola Salons in Leesburg — appointments only, one client at a time.</p>
+      <div class="cta-row reveal d3">
+        <a href="https://book.solasalonstudios.com/jennys-hair-design/pro" target="_blank" rel="noopener" class="book-btn" style="padding:.85rem 1.7rem;font-size:.9rem;">Book Online</a>
+        <a href="tel:+17034096916" class="btn-ghost">Call (703) 409-6916</a>
+      </div>
+      <p class="reveal d4" style="margin-top:1.4rem;color:#6b5548;font-size:.95rem;">
+        223 photos on Yelp · Color · Balayage · Cuts for all
+      </p>
+    </div>
+    <div class="photo-box reveal d4">Photo placeholder</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="band" id="services">
+  <div class="section-head">
+    <span class="eyebrow">The Menu</span>
+    <h2>Services</h2>
+    <p style="color:#8a7060;font-size:.9rem;margin-top:.8rem;">Serving men, women, and kids. Consultations always welcome.</p>
+  </div>
+  <div class="menu">
+    <div class="svc">
+      <div><span class="name">Women's Haircut</span><span class="desc">Cut, wash &amp; style</span></div>
+      <span class="price">from $45</span>
+    </div>
+    <div class="svc">
+      <div><span class="name">Men's Haircut</span><span class="desc">Cut, wash &amp; finish</span></div>
+      <span class="price"><span class="ph">Consult</span></span>
+    </div>
+    <div class="svc">
+      <div><span class="name">Children's Cut</span><span class="desc">Boys &amp; girls welcome</span></div>
+      <span class="price"><span class="ph">Consult</span></span>
+    </div>
+    <div class="svc">
+      <div><span class="name">Root Touch-Up</span><span class="desc">Grey coverage &amp; root color</span></div>
+      <span class="price">from $75</span>
+    </div>
+    <div class="svc">
+      <div><span class="name">Balayage</span><span class="desc">Hand-painted, sun-kissed color</span></div>
+      <span class="price"><span class="ph">Consult</span></span>
+    </div>
+    <div class="svc">
+      <div><span class="name">Highlights</span><span class="desc">Partial or full, dimensional color</span></div>
+      <span class="price"><span class="ph">Consult</span></span>
+    </div>
+    <div class="svc">
+      <div><span class="name">Color</span><span class="desc">Single-process, all-over color</span></div>
+      <span class="price"><span class="ph">Consult</span></span>
+    </div>
+    <div class="svc">
+      <div><span class="name">Blow-Out</span><span class="desc">Wash &amp; professional styling</span></div>
+      <span class="price"><span class="ph">Consult</span></span>
+    </div>
+  </div>
+  <p style="text-align:center;color:#9a8070;font-size:.85rem;margin-top:2rem;">Prices marked "Consult" are scoped at booking — length, density &amp; technique vary.</p>
+  <div style="text-align:center;margin-top:1.5rem;">
+    <a href="https://book.solasalonstudios.com/jennys-hair-design/pro" target="_blank" rel="noopener" class="book-btn" style="padding:.85rem 1.8rem;font-size:.9rem;">Book an Appointment</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="band" style="padding-top:0;">
+  <div class="gallery">
+    <div class="photo-box">Your work here</div>
+    <div class="photo-box">Your work here</div>
+    <div class="photo-box">Your work here</div>
+    <div class="photo-box">Your work here</div>
+  </div>
+  <p style="text-align:center;color:#8a7060;font-size:.85rem;margin-top:1rem;">Photos to be added after signing.</p>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="band">
+    <div class="about-photo">Studio photo</div>
+    <div>
+      <span class="eyebrow">About Jenny</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:.4rem 0 1rem;color:var(--ink);">One stylist. Your undivided attention.</h2>
+      <p>Jenny Trinh runs Jenny's Hair Design out of Studio 5 at Sola Salon Studios in Leesburg — a private, appointment-only suite where every client gets the full hour, no distractions.</p>
+      <p style="color:#6b5040;">She specializes in color, balayage, highlights, and precision cuts for men, women, and kids. Clients describe her work on dark-to-blonde transformations and she's built a loyal following across Loudoun County.</p>
+      <a href="tel:+17034096916" class="book-btn" style="display:inline-block;margin-top:.5rem;padding:.7rem 1.4rem;">Call Jenny</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="band" id="reviews">
+  <div class="section-head">
+    <span class="eyebrow">Reviews</span>
+    <h2 style="color:var(--ink);">What clients say</h2>
+  </div>
+  <div class="quotes">
+    <figure class="quote">
+      <div class="stars">☆☆☆☆☆</div>
+      <p class="ph" style="font-family:'Jost',sans-serif;font-size:.9rem;font-style:normal;">Your review here</p>
+      <figcaption class="who">Client name · Platform</figcaption>
+    </figure>
+    <figure class="quote">
+      <div class="stars">☆☆☆☆☆</div>
+      <p class="ph" style="font-family:'Jost',sans-serif;font-size:.9rem;font-style:normal;">Your review here</p>
+      <figcaption class="who">Client name · Platform</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="visit">
+  <div class="band">
+    <div>
+      <span class="eyebrow" style="color:#d4a898;">Visit</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:.4rem 0 1rem;">Come find me</h2>
+      <p style="color:#c5b0a0;">Sola Salon Studios, Studio 5<br/>1043 Edwards Ferry Rd NE<br/>Leesburg, VA 20176</p>
+      <p class="big"><a href="tel:+17034096916">(703) 409-6916</a></p>
+      <h3 style="color:var(--bone);margin-top:1.6rem;">Hours</h3>
+      <ul class="hours">
+        <li><span>Mon – Sat</span><span>10:00 – 5:00</span></li>
+        <li><span>Sunday</span><span>Closed</span></li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:1.2rem;">
+      <h3 style="color:var(--bone);font-size:1.8rem;margin:0;">Ready for a new look?</h3>
+      <p style="color:#c5b0a0;margin:0;">Book online or call directly. Appointments fill up fast — grab a spot while you can.</p>
+      <div class="cta-row">
+        <a href="https://book.solasalonstudios.com/jennys-hair-design/pro" target="_blank" rel="noopener" class="book-btn" style="padding:.9rem 1.8rem;font-size:.9rem;">Book Online</a>
+        <a href="tel:+17034096916" class="btn-ghost" style="border-color:var(--bone);color:var(--bone);">Call Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="pitch">
+  <h2>Like what you see?</h2>
+  <p>This is a concept. The full site — your work, reviews, and photos — is the build. Let's make it official.</p>
+  <a href="tel:+17039275673" class="btn-ghost">Let's build it — (703) 927-5673</a>
+</section>
+
+<footer class="site">
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--bone);margin:0 0 .4rem;">Jenny's Hair Design</p>
+  <p style="margin:0;font-size:.85rem;letter-spacing:.05em;">Leesburg, VA · Studio 5 at Sola Salon Studios · <a href="tel:+17034096916">(703) 409-6916</a></p>
+  <p style="margin:1.2rem 0 0;font-size:.75rem;color:#7a6a60;">Website design concept · Not affiliated with or endorsed by the business shown.</p>
+</footer>
+
+<script>
+  // Year not needed here, included for parity
+</script>
+</body>
+</html>
